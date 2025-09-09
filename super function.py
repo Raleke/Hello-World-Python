@@ -1,0 +1,57 @@
+class Shape:
+    def __init__(self, color,is_filled):
+        self.color = color
+        self.is_filled = is_filled
+
+    def describe (self):
+        print(f"it is {self.color} and {"filled" if self.is_filled else "not filled"}")
+
+
+class Circle(Shape):
+    def __init__(self, color, radius, is_filled):
+        super(). __init__(color, is_filled)
+        self.radius = radius
+
+    #method overiding
+    def describe(self):
+        print(f"it is a circle with an area of {3.14 * self.radius * self.radius}cm")
+        super().describe()
+
+
+class Square(Shape):
+    def __init__(self,color,is_filled, width):
+        super(). __init__(color, is_filled)
+        self.width = width
+
+    def describe(self):
+        print(f"it is a square with an area of {self.width * self.width}cm")
+        super().describe()
+
+
+
+class Triangle(Shape):
+    def __init__(self, color,is_filled,width,height):
+        super(). __init__(color, is_filled)
+        self.width = width
+        self.height = height
+
+    def describe(self):
+            print(f"it is a triangle with an area of {self.width * self.height /2}cm")
+            super().describe()
+
+
+circle = Circle(color = "red", radius = 7, is_filled =True)
+square = Square(color = "blue", is_filled = False, width = 6)
+triangle = Triangle(color = "green", is_filled = False, width = 8, height=12)
+
+
+
+print(f"{circle.radius} cm")
+print(circle.is_filled)
+print(f"{square.width} cm")
+print(f"{triangle.width} cm")
+print(f"{triangle.height} cm")
+circle.describe()
+square.describe()
+triangle.describe()
+
